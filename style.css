@@ -1,0 +1,50 @@
+.hidden {
+    display: none;
+}
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: sans-serif;
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: solid 1px #334155;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.nav-btn.active {
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-weight: bold;
+    border-color: #38bdf8;
+}
+
+.page-section {
+    background-color: #1e293b;
+    border: solid 1px #334255;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+input, button[type="submit"] {
+    background-color: #0f172a;
+    color: #f8fafc;
+    border: solid 1px #334255;
+    padding: 10px 12px;
+    border-radius: 8px;
+}

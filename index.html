@@ -4,24 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="nav-btn" data-section="home" data-section="weather" data-section="tasks" data-section="notes" data-section="contact">
-        <section class="dashboard-section" id="section-home">
-
-        </section>
-        <section class="dashboard-section" id="section-weather">
-
-        </section>
-        <section class="dashboard-section" id="section-tasks">
-
-        </section>
-        <section class="dashboard-section" id="section-notes">
-
-        </section>
-        <section class="dashboard-section" id="section-contact">
-
-        </section>
+    <nav>
+        <button class="nav-btn active" data-section="home">Start</button>
+        <button class="nav-btn" data-section="tasks">Zadania</button>
     </nav>
+
+        <section id="home" class="page-section">
+            <h1 id="welcome-msg">Witaj!</h1>
+            <p id="current-date"></p>
+        </section>
+
+        <section id="tasks" class="page-section hidden">
+            <form id="task-form">
+                <input id="task-input" type="text" required>
+                <button type="submit">Dodaj</button>
+            </form>
+            <ul id="tasks-list"></ul>
+        </section>
+        
+
+    <script src="app.js"></script>
 </body>
 </html>
