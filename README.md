@@ -1,8 +1,5 @@
 # 🧭 Personal Dashboard
 
-[🇵🇱 Wersja Polska](#-wersja-polska) | [🇬🇧 English Version](#-english-version)
-
----
 
 ## 🇵🇱 Wersja Polska
 

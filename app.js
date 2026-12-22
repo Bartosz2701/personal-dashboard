@@ -29,3 +29,65 @@ navBtns.forEach(btn => {
         btn.classList.add("active");
     });
 });
+
+const taskForm = document.getElementById("task-form");
+const taskInput = document.getElementById("task-input");
+const tasksList = document.getElementById("tasks-list");
+
+let tasks = [];
+
+taskForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const text = taskInput.value.trim();
+    if(!text){return};
+
+    let task = {
+        id: Date.now(),
+        text: text,
+        completed: false
+    }
+
+    tasks.push(task);
+    taskInput.value = "";
+
+    saveTasks();
+    renderTasks();
+});
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function renderTasks () {
+    tasksList.innerHTML = "";
+    tasks.forEach(task => {
+        const li = document.createElement("li");
+        if(task.completed === true){
+            li.classList.add("completed");
+        }
+        li.innerHTML =  `<span>${task.text}</span><button class="complete-btn" data-id="${task.id}">✔️</button><button class="delete-btn" data-id="${task.id}">🗑️</button>`
+        tasksList.appendChild(li);
+    });
+}
+
+tasksList.addEventListener("click", (event) => {
+    const clicked = event.target.closest("button");
+    if(!clicked) {return};
+    const id = Number(clicked.dataset.id);
+
+    if (clicked.classList.contains("complete-btn")) {
+        const task = tasks.find(t => t.id === id);
+        if (task) {task.completed = !task.completed}
+    }
+    if (clicked.classList.contains("delete-btn")) {
+        tasks = tasks.filter(t => t.id !== id);
+    }
+
+    saveTasks();
+    renderTasks();
+});
+
+tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+renderTasks();

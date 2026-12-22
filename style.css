@@ -48,3 +48,17 @@ input, button[type="submit"] {
     padding: 10px 12px;
     border-radius: 8px;
 }
+
+.completed span{
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+#tasks-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #0f172a;
+    border-radius: 8px;
+}
