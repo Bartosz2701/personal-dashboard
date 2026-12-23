@@ -13,10 +13,10 @@
 * **Lista zadań (To-Do List):** Dodawanie, oznaczanie jako ukończone oraz usuwanie zadań z zapisem w `localStorage`.
 * **Widget pogodowy:** Pobieranie aktualnej pogody z **Open-Meteo API** przy użyciu `Axios` i `async/await`.
 * **Szybkie notatki (Auto-Save):** Automatyczny zapis notatek w `localStorage` przy każdym naciśnięciu klawisza.
+* **Formularz kontaktowy:** Walidacja danych po stronie klienta oraz zapis wysłanych wiadomości w `localStorage`.
 
 
 ### 🚧 Planowane moduły (Roadmap)
-* **Formularz kontaktowy:** Walidacja danych po stronie klienta oraz zapis wysłanych wiadomości w `localStorage`.
 
 ---
 
@@ -31,7 +31,7 @@
 * **To-Do List:** Add, complete, and delete tasks with full `localStorage` persistence.
 * **Weather Widget:** Fetch real-time weather data from the **Open-Meteo API** using `Axios` and `async/await`.
 * **Auto-Save Notes:** Automatically persist note content to `localStorage` on every keystroke.
+* **Contact Form:** Client-side input validation and submission storage in `localStorage`.
 
 
 ### 🚧 Planned Modules (Roadmap)
-* **Contact Form:** Client-side input validation and submission storage in `localStorage`.
