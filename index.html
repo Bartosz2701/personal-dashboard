@@ -12,6 +12,7 @@
         <button class="nav-btn" data-section="tasks">Zadania</button>
         <button class="nav-btn" data-section="weather">Pogoda</button>
         <button class="nav-btn" data-section="notes">Notatki</button>
+        <button class="nav-btn" data-section="contact">Kontakt</button>
     </nav>
 
         <section id="home" class="page-section">
@@ -37,6 +38,17 @@
             <h2>Notatki</h2>
             <textarea id="quick-notes"></textarea>
             <p id="note-status"></p>
+        </section>
+
+        <section id="contact" class="page-section hidden">
+            <h2>Kontakt</h2>
+            <form id="contact-form">
+                <input type="text" id="contact-name" placeholder="Twoje imię">
+                <input type="text" id="contact-email" placeholder="Twój email">
+                <textarea  id="contact-message" rows="4" placeholder="Twoja wiadomość"></textarea>
+                <button type="submit">Wyślij wiadomość</button>
+            </form>
+            <p id="contact-feedback"></p>
         </section>
         
 

@@ -148,3 +148,60 @@ quickNotes.addEventListener("input", () => {
 });
 
 quickNotes.value = JSON.parse(localStorage.getItem("dashboard_note")) || "";
+
+// CONTACT
+
+const contactForm = document.getElementById("contact-form");
+const contactName = document.getElementById("contact-name");
+const contactEmail = document.getElementById("contact-email");
+const contactMessage = document.getElementById("contact-message");
+const contactFeddback = document.getElementById("contact-feedback");
+
+let contactMessages = JSON.parse(localStorage.getItem("dashboard_messages")) || [];
+
+let contactTimeout;
+
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    clearTimeout(contactTimeout);
+
+    const name = contactName.value.trim();
+    const email = contactEmail.value.trim();
+    const message = contactMessage.value.trim();
+
+    if (name.length < 2) {
+        contactFeddback.style.color = "#ef4444"; 
+        contactFeddback.textContent = "Imię musi mieć co najmniej 2 znaki.";
+        return 
+    }
+
+    if (!email.includes("@") || !email.includes(".")) {
+        contactFeddback.textContent = "Podaj poprawny adres e-mail.";
+        contactFeddback.style.color = "#ef4444";
+        return
+    }
+
+    if (message.length < 10) {
+        contactFeddback.textContent = "Wiadomość musi zawierać conajmniej 10 znaków.";
+        contactFeddback.style.color = "#ef4444";
+        return
+    }
+
+    const messageNote = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        message: message
+    }
+    contactMessages.push(messageNote);
+
+    localStorage.setItem("dashboard_messages", JSON.stringify(contactMessages));
+    contactFeddback.textContent = "Wiadomość została wysłana! ✔️";
+    contactFeddback.style.color = "#22c55e";
+    contactForm.reset();
+
+    contactTimeout = setTimeout(() => {
+        contactFeddback.textContent = "";
+    }, 2500);
+    
+});
