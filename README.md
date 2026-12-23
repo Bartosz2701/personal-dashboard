@@ -12,10 +12,10 @@
 * **Nawigacja SPA (Single Page Application):** Płynne przełączanie między zakładkami bez przeładowywania strony z wykorzystaniem atrybutów `data-*` i manipulacji klasami (`classList`).
 * **Lista zadań (To-Do List):** Dodawanie, oznaczanie jako ukończone oraz usuwanie zadań z zapisem w `localStorage`.
 * **Widget pogodowy:** Pobieranie aktualnej pogody z **Open-Meteo API** przy użyciu `Axios` i `async/await`.
+* **Szybkie notatki (Auto-Save):** Automatyczny zapis notatek w `localStorage` przy każdym naciśnięciu klawisza.
 
 
 ### 🚧 Planowane moduły (Roadmap)
-* **Szybkie notatki (Auto-Save):** Automatyczny zapis notatek w `localStorage` przy każdym naciśnięciu klawisza.
 * **Formularz kontaktowy:** Walidacja danych po stronie klienta oraz zapis wysłanych wiadomości w `localStorage`.
 
 ---
@@ -30,8 +30,8 @@
 * **SPA Tab Navigation:** Smooth switching between dashboard sections without page reloads using `data-*` attributes and `classList` toggling.
 * **To-Do List:** Add, complete, and delete tasks with full `localStorage` persistence.
 * **Weather Widget:** Fetch real-time weather data from the **Open-Meteo API** using `Axios` and `async/await`.
+* **Auto-Save Notes:** Automatically persist note content to `localStorage` on every keystroke.
 
 
 ### 🚧 Planned Modules (Roadmap)
-* **Auto-Save Notes:** Automatically persist note content to `localStorage` on every keystroke.
 * **Contact Form:** Client-side input validation and submission storage in `localStorage`.

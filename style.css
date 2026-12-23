@@ -36,7 +36,7 @@ nav {
 
 .page-section {
     background-color: #1e293b;
-    border: solid 1px #334255;
+    border: solid 1px #334155;
     border-radius: 12px;
     padding: 24px;
 }
@@ -44,7 +44,7 @@ nav {
 input, button[type="submit"] {
     background-color: #0f172a;
     color: #f8fafc;
-    border: solid 1px #334255;
+    border: solid 1px #334155;
     padding: 10px 12px;
     border-radius: 8px;
 }
@@ -61,4 +61,20 @@ input, button[type="submit"] {
     padding: 10px;
     background: #0f172a;
     border-radius: 8px;
+}
+
+#quick-notes {
+    width: 100%;
+    min-height: 150px;
+    box-sizing: border-box;
+    background-color: #0f172a;
+    color: #f8fafc;
+    border: solid 1px #334155;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+#notes-status {
+    color: #22c55e;
+    font-size: 14px;
 }

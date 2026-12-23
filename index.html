@@ -11,6 +11,7 @@
         <button class="nav-btn active" data-section="home">Start</button>
         <button class="nav-btn" data-section="tasks">Zadania</button>
         <button class="nav-btn" data-section="weather">Pogoda</button>
+        <button class="nav-btn" data-section="notes">Notatki</button>
     </nav>
 
         <section id="home" class="page-section">
@@ -25,10 +26,17 @@
             </form>
             <ul id="tasks-list"></ul>
         </section>
+
         <section id="weather" class="page-section hidden">
             <h2>Pogoda</h2>
             <div id="weather-content"></div>
             <button id="refresh-weather-btn">Odśwież pogodę</button>
+        </section>
+
+        <section id="notes" class="page-section hidden">
+            <h2>Notatki</h2>
+            <textarea id="quick-notes"></textarea>
+            <p id="note-status"></p>
         </section>
         
 

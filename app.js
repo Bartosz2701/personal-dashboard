@@ -128,3 +128,23 @@ function getLocationAndWeather () {
 
 getLocationAndWeather();
 refreshWeather.addEventListener("click", getLocationAndWeather);
+
+// NOTES
+
+const quickNotes = document.getElementById("quick-notes");
+const noteStatus = document.getElementById("note-status");
+
+let noteTimeout;
+
+quickNotes.addEventListener("input", () => {
+    const note = quickNotes.value;
+
+    localStorage.setItem("dashboard_note", JSON.stringify(note));
+    clearTimeout(noteTimeout);
+    noteStatus.textContent = "Zapisano automatycznie ✔️";
+    noteTimeout = setTimeout(() => {
+        noteStatus.textContent = "";
+    }, 1500);
+});
+
+quickNotes.value = JSON.parse(localStorage.getItem("dashboard_note")) || "";
