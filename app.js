@@ -30,6 +30,9 @@ navBtns.forEach(btn => {
     });
 });
 
+
+// TO-DO LIST
+
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
 const tasksList = document.getElementById("tasks-list");
@@ -91,3 +94,37 @@ tasksList.addEventListener("click", (event) => {
 tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 renderTasks();
+
+// WEATHER APP
+
+const weatherContent = document.getElementById("weather-content");
+const refreshWeather = document.getElementById("refresh-weather-btn");
+
+
+async function fetchWeather (lat, lon, locationName) {
+    weatherContent.innerHTML = "<p>Ładowanie pogody...</p>";
+    try {
+        const response = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+        const weather = response.data.current_weather;
+        weatherContent.innerHTML = `<p>${locationName} — Temperatura: <strong>${weather.temperature}°C</strong></p><p>Wiatr: <strong>${weather.windspeed} km/h</strong></p>`;
+    } catch (error) {
+        weatherContent.innerHTML = "<p>Nie udało się pobrać pogody.</p>";
+        console.error(error);
+    }
+}
+
+function getLocationAndWeather () {
+    weatherContent.innerHTML = "<p>Pobieranie lokalizacji...</p>";
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((position) => {
+            fetchWeather(position.coords.latitude, position.coords.longitude, "Twoja lokalizacja");}, () => {
+                fetchWeather(54.22, 18.63, "Kłodawa");
+            })
+    } else {
+        fetchWeather(54.22, 18.63, "Kłodawa");
+    }
+    
+}
+
+getLocationAndWeather();
+refreshWeather.addEventListener("click", getLocationAndWeather);

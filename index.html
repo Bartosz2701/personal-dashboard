@@ -10,6 +10,7 @@
     <nav>
         <button class="nav-btn active" data-section="home">Start</button>
         <button class="nav-btn" data-section="tasks">Zadania</button>
+        <button class="nav-btn" data-section="weather">Pogoda</button>
     </nav>
 
         <section id="home" class="page-section">
@@ -24,8 +25,14 @@
             </form>
             <ul id="tasks-list"></ul>
         </section>
+        <section id="weather" class="page-section hidden">
+            <h2>Pogoda</h2>
+            <div id="weather-content"></div>
+            <button id="refresh-weather-btn">Odśwież pogodę</button>
+        </section>
         
 
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
