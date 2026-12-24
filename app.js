@@ -2,6 +2,7 @@ const welcomeMsg = document.getElementById("welcome-msg");
 const currentDate = document.getElementById("current-date");
 const navBtns = document.querySelectorAll(".nav-btn");
 const pageSection = document.querySelectorAll(".page-section"); 
+const userLocation = document.getElementById("user-location");
 
 const hour = new Date().getHours();
 
@@ -99,14 +100,19 @@ renderTasks();
 
 const weatherContent = document.getElementById("weather-content");
 const refreshWeather = document.getElementById("refresh-weather-btn");
+const weatherLocation = document.getElementById("weather-location");
 
 
-async function fetchWeather (lat, lon, locationName) {
+async function fetchWeather (lat, lon) {
     weatherContent.innerHTML = "<p>Ładowanie pogody...</p>";
     try {
         const response = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
         const weather = response.data.current_weather;
-        weatherContent.innerHTML = `<p>${locationName} — Temperatura: <strong>${weather.temperature}°C</strong></p><p>Wiatr: <strong>${weather.windspeed} km/h</strong></p>`;
+        const geoRes = await axios.get(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pl`);
+        const cityName = geoRes.data.locality || geoRes.data.city || "Kłodawa";
+        weatherLocation.textContent = `📍 ${cityName}`;
+        weatherContent.innerHTML = `<p>Temperatura: <strong>${weather.temperature}°C</strong></p><p>Wiatr: <strong>${weather.windspeed} km/h</strong></p>`;
+        userLocation.textContent = `📍 ${cityName}`
     } catch (error) {
         weatherContent.innerHTML = "<p>Nie udało się pobrać pogody.</p>";
         console.error(error);
